@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     catfee_api_secret: str = Field(..., env="CATFEE_API_SECRET")
     
     # Бизнес-настройки
-    price_trx: int = Field(default=5, env="PRICE_TRX")
+    price_trx: float = Field(default=5, env="PRICE_TRX")
     energy_amount: int = Field(default=65000, env="ENERGY_AMOUNT")
     duration: str = Field(default="1h", env="DURATION")
     brand_name: str = Field(default="CatFee Energy", env="BRAND_NAME")

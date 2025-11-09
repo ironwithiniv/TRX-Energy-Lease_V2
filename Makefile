@@ -23,7 +23,7 @@ help:
 # Установка зависимостей
 install:
 	$(PIP) install -r requirements.txt
-	$(PIP) install -e .
+	$(PIP) install .
 
 # Запуск бота
 run:
