@@ -6,7 +6,6 @@ main_keyboard = ReplyKeyboardMarkup(
     keyboard=[
         [
             KeyboardButton(text="⚡ Quick Rental"),
-            KeyboardButton(text="👤 Profile"),
             KeyboardButton(text="📝 Custom Rental"),
         ],
         [

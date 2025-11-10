@@ -220,12 +220,6 @@ async def quick_rental_handler(message: Message) -> None:
     await address_command(message)
 
 
-@router.message(F.text == "👤 Profile")
-async def profile_handler(message: Message) -> None:
-    """Show account information when the user taps Profile."""
-    await account_command(message)
-
-
 @router.message(F.text == "📝 Custom Rental")
 async def custom_rental_handler(message: Message) -> None:
     """Prompt the user to enter the TRON address for a custom rental."""

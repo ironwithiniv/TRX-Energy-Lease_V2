@@ -14,13 +14,12 @@ Telegram bot that subleases TRX energy through the CatFee API. Users can instant
 ## 🎛️ Reply Keyboard Layout
 
 ```
-⚡ Quick Rental      👤 Profile      📝 Custom Rental
+⚡ Quick Rental      📝 Custom Rental
 
 💰 Price             💬 About
 ```
 
 - **⚡ Quick Rental** → `/address`
-- **👤 Profile** → `/account`
 - **📝 Custom Rental** → `/buy`
 - **💰 Price** → `/price`
 - **💬 About** → `/howto`
