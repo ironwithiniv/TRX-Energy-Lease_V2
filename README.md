@@ -1,51 +1,71 @@
 # TRX Energy Subleasing Bot
 
-Telegram-бот для саблизинга энергии TRX через CatFee API. Позволяет пользователям легко покупать энергию TRX для снижения комиссий за транзакции.
+Telegram bot that subleases TRX energy through the CatFee API. Users can instantly rent energy to reduce on-chain fees, while CatFee handles order execution.
 
-## 🚀 Возможности
+## 🚀 Features
 
-- **Простая покупка энергии**: Отправь TRX → получи энергию автоматически
-- **Интеграция с CatFee**: Надежная покупка через официальный API
-- **Валидация адресов**: Проверка корректности TRON-адресов
-- **Отслеживание ордеров**: Проверка статуса покупки энергии
-- **Информация об аккаунте**: Баланс и лимиты CatFee
+- **Quick energy rental** – send TRX and receive energy automatically.
+- **CatFee integration** – signed requests against the official CatFee REST API.
+- **Smart validation** – TRON addresses validated before order creation.
+- **Order tracking** – fetch CatFee order status from the bot.
+- **Account insights** – view CatFee balance, limit, and usage.
+- **Reply keyboard UX** – custom keyboard shortcuts for core actions.
 
-## 📋 Команды бота
+## 🎛️ Reply Keyboard Layout
 
-### Основные команды
-- `/start` - Начать работу с ботом
-- `/address` - Получить адрес для депозита TRX
-- `/price` - Узнать цену и условия
-- `/howto` - Подробная инструкция
+```
+⚡ Quick Rental      👤 Profile      📝 Custom Rental
 
-### Дополнительные команды
-- `/buy <адрес>` - Создать ордер на покупку энергии
-- `/order <ID>` - Проверить статус ордера
-- `/account` - Информация об аккаунте CatFee
+💰 Price             💬 About
+```
 
-## 🛠 Быстрый старт
+- **⚡ Quick Rental** → `/address`
+- **👤 Profile** → `/account`
+- **📝 Custom Rental** → `/buy`
+- **💰 Price** → `/price`
+- **💬 About** → `/howto`
 
-### 1. Клонирование и установка
+The keyboard appears on `/start` and `/help`, and you can still type commands manually.
+
+## 📋 Bot Commands
+
+### Core commands
+- `/start` – show welcome message and keyboard
+- `/address` – get the TRON deposit address
+- `/price` – see energy pricing and terms
+- `/howto` – step-by-step instructions
+- `/account` – CatFee balance and energy stats
+
+### Additional commands
+- `/buy <TRON_ADDRESS>` – create a custom rental order
+- `/order <ORDER_ID>` – check an existing order status
+- `/help` – list commands and show keyboard again
+
+## 🛠️ Quick Start
+
+### 1. Clone and install
 
 ```bash
-git clone <repository-url>
-cd trx-energy-subleasing-bot
+git clone https://github.com/ironwithiniv/TRX-Enegry-Sublease-TG-Bot.git
+cd TRX-Enegry-Sublease-TG-Bot
 pip install -r requirements.txt
 ```
 
-### 2. Настройка окружения
+### 2. Configure environment variables
 
-Скопируйте файл конфигурации:
+Copy the example file and adjust it:
+
 ```bash
 cp env.example .env
 ```
 
-Отредактируйте `.env` файл:
+Edit `.env`:
+
 ```env
 # Telegram
 BOT_TOKEN=your_bot_token_here
 
-# Платёжный адрес (куда пользователи шлют TRX)
+# TRX payment address (users send TRX here)
 TRON_PAYMENT_ADDRESS=your_tron_address_here
 
 # CatFee
@@ -53,20 +73,21 @@ CATFEE_BASE_URL=https://api.catfee.io
 CATFEE_API_KEY=your_api_key_here
 CATFEE_API_SECRET=your_api_secret_here
 
-# Бизнес-настройки
+# Business rules
 PRICE_TRX=5
 ENERGY_AMOUNT=65000
 DURATION=1h
 BRAND_NAME=YourBrand
 ```
 
-### 3. Запуск
+### 3. Run the bot
 
 ```bash
 python -m src.bot
 ```
 
-Или используйте Makefile:
+or via Makefile:
+
 ```bash
 make install
 make run
@@ -74,77 +95,77 @@ make run
 
 ## 🐳 Docker
 
-### Сборка образа
+Build the image:
+
 ```bash
 make docker-build
 ```
 
-### Запуск в Docker
+Run the container:
+
 ```bash
 make docker-run
 ```
 
-### Просмотр логов
+Follow logs:
+
 ```bash
 make docker-logs
 ```
 
-## 🧪 Тестирование
+## 🧪 Testing
 
-Запуск тестов:
 ```bash
 make test
 ```
 
-Или напрямую:
+or
+
 ```bash
 pytest tests/ -v
 ```
 
-## 🔧 Разработка
+## 🔧 Project Structure
 
-### Структура проекта
 ```
-trx-energy-subleasing-bot/
-├── README.md
-├── env.example
-├── requirements.txt
+TRX-Enegry-Sublease-TG-Bot/
 ├── Dockerfile
 ├── Makefile
+├── README.md
+├── env.example
 ├── pyproject.toml
-└── src/
+├── requirements.txt
+├── src/
+│   ├── __init__.py
+│   ├── bot.py             # Telegram handlers, reply keyboard wiring
+│   ├── catfee_client.py   # CatFee REST client and signing
+│   ├── config.py          # Pydantic settings loader
+│   ├── keyboards.py       # Reply keyboard definitions
+│   ├── texts.py           # All user-facing copy
+│   └── validators.py      # TRON address utilities
+└── tests/
     ├── __init__.py
-    ├── bot.py              # Основная логика бота
-    ├── config.py           # Конфигурация
-    ├── texts.py            # Тексты сообщений
-    ├── validators.py       # Валидаторы
-    └── catfee_client.py    # Клиент CatFee API
-tests/
-    ├── __init__.py
-    ├── test_validators.py
-    └── test_catfee_signing.py
+    ├── test_catfee_signing.py
+    └── test_validators.py
 ```
 
-### Линтинг
+Useful Make targets:
+
 ```bash
-make lint
+make lint     # run configured linters (ruff, etc. if installed)
+make clean    # remove caches and build artifacts
 ```
 
-### Очистка
-```bash
-make clean
-```
+## 🔐 Security Tips
 
-## 🔐 Безопасность
+- **Never log** `CATFEE_API_SECRET` or other secrets.
+- Keep API keys in environment variables only.
+- Use CatFee IP allow lists and rotate keys regularly.
+- Apply dependency updates frequently (watch `requirements.txt`).
 
-- **Никогда не логируйте** `CATFEE_API_SECRET`
-- Храните все ключи в переменных окружения
-- Используйте IP allow-list для CatFee API
-- Регулярно обновляйте зависимости
+## 🌐 Testing Against Nile (Testnet)
 
-## 🌐 Переключение на тестовую среду
-
-Для тестирования используйте тестовую среду CatFee:
+Switch the CatFee base URL to Nile when experimenting:
 
 ```env
 CATFEE_BASE_URL=https://nile.catfee.io
@@ -152,57 +173,42 @@ CATFEE_BASE_URL=https://nile.catfee.io
 
 ## 🚨 Troubleshooting
 
-### Частые ошибки
+| Issue | Checklist |
+|-------|-----------|
+| Invalid CatFee signature | Confirm `CATFEE_API_SECRET`, ensure timestamp is UTC, verify request path |
+| Empty API key/secret | Confirm `.env` is loaded, double-check environment variables |
+| Invalid TRON address | Must start with `T`, be 34 chars, use Base58 alphabet |
+| HTTP errors | Confirm CatFee API is reachable and URL is correct |
 
-**1. Неверная подпись CatFee API**
-- Проверьте правильность `CATFEE_API_SECRET`
-- Убедитесь, что timestamp генерируется в UTC
-- Проверьте формат `requestPath`
+Logs are written to stdout at `INFO` level. Use Docker logs or your process manager to inspect them.
 
-**2. Пустой API ключ**
-- Убедитесь, что переменные окружения загружены
-- Проверьте файл `.env`
+## 📊 Monitoring
 
-**3. Неверный TRON-адрес**
-- Адрес должен начинаться с 'T'
-- Длина должна быть 34 символа
-- Используйте только Base58Check символы
+- Watch runtime logs for errors.
+- Use `/order <id>` within Telegram to monitor order progress.
+- Check `/account` periodically to ensure enough balance and energy limit remain.
 
-**4. Ошибки HTTP**
-- Проверьте доступность CatFee API
-- Убедитесь в правильности `CATFEE_BASE_URL`
+## 🤝 Contributing
 
-### Логи
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Add or update tests.
+5. Open a pull request.
 
-Бот выводит подробные логи в консоль. Уровень логирования: `INFO`.
+## 📄 License
 
-## 📊 Мониторинг
+MIT License.
 
-- Следите за логами бота
-- Проверяйте статус ордеров через `/order`
-- Мониторьте баланс через `/account`
+## 🆘 Support
 
-## 🤝 Вклад в проект
+If you get stuck:
 
-1. Форкните репозиторий
-2. Создайте ветку для новой функции
-3. Внесите изменения
-4. Добавьте тесты
-5. Создайте Pull Request
-
-## 📄 Лицензия
-
-MIT License
-
-## 🆘 Поддержка
-
-При возникновении проблем:
-1. Проверьте логи бота
-2. Убедитесь в правильности конфигурации
-3. Проверьте статус CatFee API
-4. Создайте issue в репозитории
+1. Check the logs (local or Docker).
+2. Verify your `.env` configuration.
+3. Confirm CatFee API status.
+4. Open an issue on GitHub.
 
 ---
 
-**Важно**: Этот бот предназначен для образовательных целей. Убедитесь, что соблюдаете все применимые законы и правила при использовании.
-# TRX-Enegry-Sublease-TG-Bot
+**Disclaimer:** This bot is provided for educational purposes. Ensure your usage complies with all applicable laws and CatFee terms of service.
