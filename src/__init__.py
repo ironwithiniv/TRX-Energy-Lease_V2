@@ -1,1 +1,1 @@
-"""Пакет для Telegram-бота саблизинга энергии TRX."""
+"""Package for the TRX energy subleasing Telegram bot."""

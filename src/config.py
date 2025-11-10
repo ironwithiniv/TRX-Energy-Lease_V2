@@ -1,19 +1,16 @@
-"""Конфигурация бота с использованием Pydantic Settings."""
-
-import os
-from typing import Optional
+"""Bot configuration implemented with Pydantic Settings."""
 
 from pydantic import Field
 from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    """Настройки приложения."""
+    """Application settings."""
     
     # Telegram
     bot_token: str = Field(..., env="BOT_TOKEN")
     
-    # Платёжный адрес
+    # Payment address
     tron_payment_address: str = Field(..., env="TRON_PAYMENT_ADDRESS")
     
     # CatFee API
@@ -21,7 +18,7 @@ class Settings(BaseSettings):
     catfee_api_key: str = Field(..., env="CATFEE_API_KEY")
     catfee_api_secret: str = Field(..., env="CATFEE_API_SECRET")
     
-    # Бизнес-настройки
+    # Business rules
     price_trx: float = Field(default=5, env="PRICE_TRX")
     energy_amount: int = Field(default=65000, env="ENERGY_AMOUNT")
     duration: str = Field(default="1h", env="DURATION")
@@ -33,15 +30,15 @@ class Settings(BaseSettings):
         case_sensitive = False
 
 
-# Глобальный экземпляр настроек (ленивая инициализация)
+# Global settings instance (lazy initialization)
 _settings = None
 
 def get_settings() -> Settings:
-    """Получить настройки (ленивая инициализация)."""
+    """Obtain settings (lazy initialization)."""
     global _settings
     if _settings is None:
         _settings = Settings()
     return _settings
 
-# Для обратной совместимости
+# Backward compatibility alias
 settings = get_settings()

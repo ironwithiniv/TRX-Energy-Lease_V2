@@ -1,4 +1,4 @@
-"""Основная логика Telegram-бота для саблизинга энергии TRX."""
+"""Core Telegram bot logic for TRX energy subleasing."""
 
 import logging
 import sys
@@ -7,10 +7,10 @@ from typing import Optional
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
-from aiogram.utils.markdown import code, hbold
 
 from .catfee_client import CatFeeAPIError, catfee_client
 from .config import settings
+from .keyboards import main_keyboard
 from .texts import (
     get_account_info_message,
     get_address_message,
@@ -23,35 +23,36 @@ from .texts import (
     get_price_message,
     get_start_message,
 )
-from .validators import is_valid_tron_address, validate_tron_address
+from .validators import is_valid_tron_address
 
-# Настройка логирования
+# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
 
-# Создание роутера
+# Create router instance
 router = Router()
 
 
 @router.message(CommandStart())
 async def start_command(message: Message) -> None:
-    """Обработчик команды /start."""
+    """Handle /start command."""
     try:
         await message.answer(
             get_start_message(),
-            parse_mode='Markdown'
+            parse_mode='Markdown',
+            reply_markup=main_keyboard,
         )
     except Exception as e:
         logger.error(f"Error in start command: {e}")
-        await message.answer(get_error_message("Ошибка при запуске бота"))
+        await message.answer(get_error_message("Error while launching the bot"))
 
 
 @router.message(Command("address"))
 async def address_command(message: Message) -> None:
-    """Обработчик команды /address."""
+    """Handle /address command."""
     try:
         await message.answer(
             get_address_message(),
@@ -59,12 +60,12 @@ async def address_command(message: Message) -> None:
         )
     except Exception as e:
         logger.error(f"Error in address command: {e}")
-        await message.answer(get_error_message("Ошибка при получении адреса"))
+        await message.answer(get_error_message("Error while retrieving the deposit address"))
 
 
 @router.message(Command("price"))
 async def price_command(message: Message) -> None:
-    """Обработчик команды /price."""
+    """Handle /price command."""
     try:
         await message.answer(
             get_price_message(),
@@ -72,12 +73,12 @@ async def price_command(message: Message) -> None:
         )
     except Exception as e:
         logger.error(f"Error in price command: {e}")
-        await message.answer(get_error_message("Ошибка при получении цены"))
+        await message.answer(get_error_message("Error while retrieving the pricing information"))
 
 
 @router.message(Command("howto"))
 async def howto_command(message: Message) -> None:
-    """Обработчик команды /howto."""
+    """Handle /howto command."""
     try:
         await message.answer(
             get_howto_message(),
@@ -85,45 +86,46 @@ async def howto_command(message: Message) -> None:
         )
     except Exception as e:
         logger.error(f"Error in howto command: {e}")
-        await message.answer(get_error_message("Ошибка при получении инструкции"))
+        await message.answer(get_error_message("Error while retrieving the instructions"))
 
 
 @router.message(Command("help"))
 async def help_command(message: Message) -> None:
-    """Обработчик команды /help."""
+    """Handle /help command."""
     try:
         await message.answer(
             get_help_message(),
-            parse_mode='Markdown'
+            parse_mode='Markdown',
+            reply_markup=main_keyboard,
         )
     except Exception as e:
         logger.error(f"Error in help command: {e}")
-        await message.answer(get_error_message("Ошибка при получении справки"))
+        await message.answer(get_error_message("Error while retrieving the help information"))
 
 
 @router.message(Command("buy"))
 async def buy_command(message: Message) -> None:
-    """Обработчик команды /buy <TRON_ADDRESS>."""
+    """Handle /buy <TRON_ADDRESS> command."""
     try:
-        # Извлекаем адрес из команды
+        # Extract the TRON address from the command
         command_parts = message.text.split()
         if len(command_parts) < 2:
             await message.answer(
-                "❌ **Неверный формат команды**\n\n"
-                "Используй: `/buy <TRON_ADDRESS>`\n"
-                "Пример: `/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`",
+                "❌ **Invalid command format**\n\n"
+                "Use: `/buy <TRON_ADDRESS>`\n"
+                "Example: `/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`",
                 parse_mode='Markdown'
             )
             return
         
         tron_address = command_parts[1].strip()
         
-        # Валидация адреса
+        # Validate the TRON address
         if not is_valid_tron_address(tron_address):
             await message.answer(get_invalid_address_message(), parse_mode='Markdown')
             return
         
-        # Создание ордера
+        # Create the order
         try:
             order_data = catfee_client.create_order(
                 receiver=tron_address,
@@ -140,33 +142,33 @@ async def buy_command(message: Message) -> None:
         except CatFeeAPIError as e:
             logger.error(f"CatFee API error in buy command: {e}")
             await message.answer(
-                get_error_message(f"Ошибка CatFee API: {e}"),
+                get_error_message(f"CatFee API error: {e}"),
                 parse_mode='Markdown'
             )
             
     except Exception as e:
         logger.error(f"Error in buy command: {e}")
-        await message.answer(get_error_message("Ошибка при создании ордера"))
+        await message.answer(get_error_message("Error while creating the order"))
 
 
 @router.message(Command("order"))
 async def order_command(message: Message) -> None:
-    """Обработчик команды /order <ORDER_ID>."""
+    """Handle /order <ORDER_ID> command."""
     try:
-        # Извлекаем ID ордера из команды
+        # Extract the order ID from the command
         command_parts = message.text.split()
         if len(command_parts) < 2:
             await message.answer(
-                "❌ **Неверный формат команды**\n\n"
-                "Используй: `/order <ORDER_ID>`\n"
-                "Пример: `/order 12345`",
+                "❌ **Invalid command format**\n\n"
+                "Use: `/order <ORDER_ID>`\n"
+                "Example: `/order 12345`",
                 parse_mode='Markdown'
             )
             return
         
         order_id = command_parts[1].strip()
         
-        # Получение информации об ордере
+        # Retrieve order information
         try:
             order_data = catfee_client.get_order(order_id)
             
@@ -178,20 +180,20 @@ async def order_command(message: Message) -> None:
         except CatFeeAPIError as e:
             logger.error(f"CatFee API error in order command: {e}")
             await message.answer(
-                get_error_message(f"Ошибка CatFee API: {e}"),
+                get_error_message(f"CatFee API error: {e}"),
                 parse_mode='Markdown'
             )
             
     except Exception as e:
         logger.error(f"Error in order command: {e}")
-        await message.answer(get_error_message("Ошибка при получении статуса ордера"))
+        await message.answer(get_error_message("Error while fetching the order status"))
 
 
 @router.message(Command("account"))
 async def account_command(message: Message) -> None:
-    """Обработчик команды /account."""
+    """Handle /account command."""
     try:
-        # Получение информации об аккаунте
+        # Retrieve account information
         try:
             account_data = catfee_client.get_account()
             
@@ -203,47 +205,82 @@ async def account_command(message: Message) -> None:
         except CatFeeAPIError as e:
             logger.error(f"CatFee API error in account command: {e}")
             await message.answer(
-                get_error_message(f"Ошибка CatFee API: {e}"),
+                get_error_message(f"CatFee API error: {e}"),
                 parse_mode='Markdown'
             )
             
     except Exception as e:
         logger.error(f"Error in account command: {e}")
-        await message.answer(get_error_message("Ошибка при получении информации об аккаунте"))
+        await message.answer(get_error_message("Error while retrieving account information"))
+
+
+@router.message(F.text == "⚡ Quick Rental")
+async def quick_rental_handler(message: Message) -> None:
+    """Show the deposit address when the user taps Quick Rental."""
+    await address_command(message)
+
+
+@router.message(F.text == "👤 Profile")
+async def profile_handler(message: Message) -> None:
+    """Show account information when the user taps Profile."""
+    await account_command(message)
+
+
+@router.message(F.text == "📝 Custom Rental")
+async def custom_rental_handler(message: Message) -> None:
+    """Prompt the user to enter the TRON address for a custom rental."""
+    await message.answer(
+        "✏️ Please enter the TRON address you want to rent energy for.\n"
+        "Example:\n"
+        "`/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`",
+        parse_mode='Markdown'
+    )
+
+
+@router.message(F.text == "💰 Price")
+async def price_handler(message: Message) -> None:
+    """Show pricing information when the user taps Price."""
+    await price_command(message)
+
+
+@router.message(F.text == "💬 About")
+async def about_handler(message: Message) -> None:
+    """Show the how-it-works guide when the user taps About."""
+    await howto_command(message)
 
 
 @router.message(F.text)
 async def handle_text(message: Message) -> None:
-    """Обработчик текстовых сообщений."""
-    # Если сообщение начинается с TRON-адреса, предлагаем создать ордер
+    """Handle free-form text messages."""
+    # If the message looks like a TRON address, suggest creating an order
     text = message.text.strip()
     if is_valid_tron_address(text):
         await message.answer(
-            f"💡 **Обнаружен TRON-адрес!**\n\n"
-            f"Адрес: `{text}`\n\n"
-            f"Хочешь создать ордер на покупку энергии?\n"
-            f"Используй команду: `/buy {text}`",
+            f"💡 **Detected a TRON address!**\n\n"
+            f"Address: `{text}`\n\n"
+            f"Would you like to create an energy rental order?\n"
+            f"Use the command: `/buy {text}`",
             parse_mode='Markdown'
         )
     else:
         await message.answer(
-            "❓ **Не понимаю команду**\n\n"
-            "Используй /start для начала работы или /help для справки",
+            "❓ **I did not understand the command**\n\n"
+            "Use /start to begin or /help for assistance",
             parse_mode='Markdown'
         )
 
 
 async def main() -> None:
-    """Основная функция запуска бота."""
+    """Entry point that starts the bot."""
     try:
-        # Создание бота и диспетчера
+        # Create bot and dispatcher
         bot = Bot(token=settings.bot_token)
         dp = Dispatcher()
         
-        # Регистрация роутера
+        # Register router
         dp.include_router(router)
         
-        # Запуск бота
+        # Start polling
         logger.info("Starting bot...")
         await dp.start_polling(bot)
         

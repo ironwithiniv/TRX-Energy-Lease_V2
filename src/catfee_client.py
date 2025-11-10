@@ -1,9 +1,8 @@
-"""Клиент для работы с CatFee API."""
+"""Client for interacting with the CatFee API."""
 
 import base64
 import hashlib
 import hmac
-import time
 from datetime import datetime, timezone
 from typing import Any, Dict, Optional
 from urllib.parse import urlencode
@@ -16,7 +15,7 @@ from .config import settings
 
 
 class CatFeeAPIError(Exception):
-    """Исключение для ошибок CatFee API."""
+    """Custom exception for CatFee API errors."""
     
     def __init__(self, message: str, code: Optional[str] = None, data: Optional[Dict] = None):
         super().__init__(message)
@@ -25,17 +24,17 @@ class CatFeeAPIError(Exception):
 
 
 class CatFeeClient:
-    """Клиент для работы с CatFee API."""
+    """HTTP client that encapsulates CatFee API calls."""
     
     def __init__(self):
         self.base_url = settings.catfee_base_url.rstrip('/')
         self.api_key = settings.catfee_api_key
         self.api_secret = settings.catfee_api_secret
         
-        # Настройка сессии с ретраями
+        # Configure a session with basic retry logic
         self.session = requests.Session()
         retry_strategy = Retry(
-            total=1,  # 1 ретрай для GET запросов
+            total=1,  # Retry GET requests once
             backoff_factor=1,
             status_forcelist=[429, 500, 502, 503, 504],
         )
@@ -43,26 +42,26 @@ class CatFeeClient:
         self.session.mount("http://", adapter)
         self.session.mount("https://", adapter)
         
-        # Таймауты
+        # Default request timeout (seconds)
         self.timeout = 20
     
     def _generate_timestamp(self) -> str:
-        """Генерирует timestamp в UTC ISO8601 формате."""
+        """Generate a timestamp in UTC ISO8601 format."""
         return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     
     def _generate_signature(self, timestamp: str, method: str, request_path: str) -> str:
         """
-        Генерирует подпись для запроса.
+        Generate a request signature.
         
         Args:
-            timestamp: Временная метка
-            method: HTTP метод (GET, POST)
-            request_path: Путь запроса с query параметрами
+            timestamp: Current timestamp string
+            method: HTTP method (GET, POST, etc.)
+            request_path: Request path including query parameters
             
         Returns:
-            Base64-кодированная подпись
+            Base64-encoded signature
         """
-        # Строка для подписи: timestamp + method + requestPath
+        # Message format: timestamp + method + requestPath
         message = timestamp + method.upper() + request_path
         
         # HMAC-SHA256
@@ -72,11 +71,11 @@ class CatFeeClient:
             hashlib.sha256
         ).digest()
         
-        # Base64 кодирование
+        # Base64 encoding
         return base64.b64encode(signature).decode('utf-8')
     
     def _get_headers(self, method: str, request_path: str) -> Dict[str, str]:
-        """Генерирует заголовки для запроса."""
+        """Generate headers for the outgoing request."""
         timestamp = self._generate_timestamp()
         signature = self._generate_signature(timestamp, method, request_path)
         
@@ -90,21 +89,21 @@ class CatFeeClient:
     def _make_request(self, method: str, path: str, params: Optional[Dict] = None, 
                      data: Optional[Dict] = None) -> Dict[str, Any]:
         """
-        Выполняет HTTP запрос к CatFee API.
+        Perform an HTTP request to the CatFee API.
         
         Args:
-            method: HTTP метод
-            path: Путь API
-            params: Query параметры
-            data: Тело запроса
+            method: HTTP method
+            path: API path
+            params: Query parameters
+            data: Request body
             
         Returns:
-            Ответ API
+            Parsed JSON response
             
         Raises:
-            CatFeeAPIError: При ошибке API
+            CatFeeAPIError: On API or HTTP errors
         """
-        # Формируем полный путь с query параметрами
+        # Build request path with query parameters
         if params:
             query_string = urlencode(params)
             request_path = f"{path}?{query_string}"
@@ -126,7 +125,7 @@ class CatFeeClient:
             
             result = response.json()
             
-            # Проверяем код ответа
+            # Check API-level status code
             if result.get('code') != '0':
                 raise CatFeeAPIError(
                     message=result.get('msg', 'Unknown error'),
@@ -143,10 +142,10 @@ class CatFeeClient:
     
     def get_account(self) -> Dict[str, Any]:
         """
-        Получает информацию об аккаунте.
+        Retrieve CatFee account information.
         
         Returns:
-            Информация об аккаунте
+            Account payload
         """
         return self._make_request('GET', '/v1/account')
     
@@ -154,23 +153,23 @@ class CatFeeClient:
                     duration: str = "1h", client_order_id: Optional[str] = None, 
                     activate: bool = True) -> Dict[str, Any]:
         """
-        Создает ордер на покупку энергии.
+        Create a new energy rental order.
         
         Args:
-            receiver: TRON-адрес получателя
-            quantity: Количество энергии (минимум 65000)
-            duration: Длительность аренды (только "1h")
-            client_order_id: ID ордера клиента (опционально)
-            activate: Активировать ордер сразу
+            receiver: TRON address of the recipient
+            quantity: Energy amount (minimum 65000)
+            duration: Rental period ("1h" only)
+            client_order_id: Optional client-provided ID
+            activate: Whether to activate immediately
             
         Returns:
-            Информация о созданном ордере
+            Order payload
         """
         if quantity < 65000:
-            raise ValueError("Минимальное количество энергии: 65000")
+            raise ValueError("Minimum energy amount is 65000")
         
         if duration != "1h":
-            raise ValueError("Поддерживается только длительность 1h")
+            raise ValueError("Only the 1h duration is supported")
         
         data = {
             'receiver': receiver,
@@ -186,16 +185,16 @@ class CatFeeClient:
     
     def get_order(self, order_id: str) -> Dict[str, Any]:
         """
-        Получает информацию об ордере.
+        Retrieve information about a specific order.
         
         Args:
-            order_id: ID ордера
+            order_id: Unique order identifier
             
         Returns:
-            Информация об ордере
+            Order payload
         """
         return self._make_request('GET', f'/v1/order/{order_id}')
 
 
-# Глобальный экземпляр клиента
+# Global CatFee client instance
 catfee_client = CatFeeClient()
