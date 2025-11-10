@@ -13,16 +13,18 @@ Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {set
 
 💡 **How it works:**
 • Send TRX to our payment address  
-• We purchase energy via CatFee  
-• Energy is delegated to you automatically  
-• Done! Your TRON transactions cost less
+• We purchase energy from stakers  
+• Energy is delegated to нщг (payer address)
+• Done! Your TRON transactions cost ~80% less
 
-📋 **Available commands:**  
-/address - Deposit address for TRX  
-/price - Price and conditions  
-/howto - Step-by-step guide
+📋 **Quick Tips:**  
+Don't send from the exchanges, energy will be delegated to the address, from which the TRX was sent
+If transaction without rental requires 14 TRX to be burn, the you will need ~{settings.energy_amount:,} i.e. send {settings.price_trx} TRX
+If transaction without rental requires 28 TRX to be burn, the you will need ~{settings.energy_amount * 2:,} i.e. send {settings.price_trx * 2} TRX
+You can rent up to {settings.energy_amount * 100:,} energy at a time
+The payment amount must be a multiple of {settings.price_trx}
 
-⚡ Start now and save on network fees!"""
+⚡ Start now and save up to 90% on network fees!"""
 
 
 def get_address_message() -> str:
@@ -33,10 +35,10 @@ def get_address_message() -> str:
 
 📝 **Instructions:**
 1. Copy the address above  
-2. Send {settings.price_trx} TRX to this address  
+2. Send at least {settings.price_trx} TRX to this address  
 3. Energy will be delegated automatically
 
-⏱️ **Processing time:** 1–2 minutes  
+⏱️ **Processing time:** ~10-15 seconds 
 ⚡ **Energy amount:** {settings.energy_amount:,} Energy  
 🕐 **Rental duration:** {settings.duration}
 
@@ -52,14 +54,14 @@ def get_price_message() -> str:
 🕐 **Duration:** {settings.duration}
 
 📊 **What you get:**  
-• Enough energy for ~{settings.energy_amount // 1000} transactions  
+• Enough energy for 1 USDT transactions, in case receiver already hold USDT. If not, 130K energy will be required i.e. {settings.price_trx * 2} TRX
 • Automatic delegation  
-• Save on TRX network fees
+• Save up to 90% on TRX network fees
 
 🎯 **Minimum amount:** {settings.price_trx} TRX  
-⚡ **Maximum energy:** {settings.energy_amount:,} Energy
+⚡ **Maximum energy:** {settings.energy_amount * 100:,} Energy
 
-💡 Use /address to get the deposit address."""
+💡 Use ⚡ **Quick Rental** to get the deposit address."""
 
 
 def get_howto_message() -> str:
@@ -67,7 +69,7 @@ def get_howto_message() -> str:
     return f"""📖 **Step-by-step guide**
 
 **Step 1: Get the address**  
-• Use the /address command  
+• Use the ⚡ **Quick Rental** commbuttonand  
 • Copy the TRON address
 
 **Step 2: Send TRX**  
@@ -77,7 +79,7 @@ def get_howto_message() -> str:
 
 **Step 3: Receive energy**  
 • Energy is delegated automatically  
-• Processing time: 1–2 minutes  
+• Processing time: ~10-15 seconds  
 • Amount: {settings.energy_amount:,} Energy  
 • Duration: {settings.duration}
 
@@ -90,6 +92,7 @@ def get_howto_message() -> str:
 • Double-check the address  
 • Make sure you sent {settings.price_trx} TRX  
 • Save your transaction hash to track it later
+• Contact me
 
 💡 **Tip:** Save your transaction hash so you can track it later."""
 
