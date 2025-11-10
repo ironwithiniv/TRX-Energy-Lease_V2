@@ -33,7 +33,6 @@ The keyboard appears on `/start` and `/help`, and you can still type commands ma
 - `/address` – get the TRON deposit address
 - `/price` – see energy pricing and terms
 - `/howto` – step-by-step instructions
-- `/account` – CatFee balance and energy stats
 
 ### Additional commands
 - `/buy <TRON_ADDRESS>` – create a custom rental order
@@ -185,7 +184,6 @@ Logs are written to stdout at `INFO` level. Use Docker logs or your process mana
 
 - Watch runtime logs for errors.
 - Use `/order <id>` within Telegram to monitor order progress.
-- Check `/account` periodically to ensure enough balance and energy limit remain.
 
 ## 🤝 Contributing
 

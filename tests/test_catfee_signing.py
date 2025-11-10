@@ -49,7 +49,7 @@ class TestCatFeeSigning:
         """Тест генерации подписи."""
         timestamp = "2025-09-11T14:00:00Z"
         method = "GET"
-        request_path = "/v1/account"
+        request_path = "/v1/order"
         
         signature = self.client._generate_signature(timestamp, method, request_path)
         
@@ -67,7 +67,7 @@ class TestCatFeeSigning:
         """Тест консистентности подписи."""
         timestamp = "2025-09-11T14:00:00Z"
         method = "GET"
-        request_path = "/v1/account"
+        request_path = "/v1/order"
         
         # Одинаковые параметры должны давать одинаковую подпись
         sig1 = self.client._generate_signature(timestamp, method, request_path)
@@ -79,7 +79,7 @@ class TestCatFeeSigning:
         """Тест изменения подписи при разных параметрах."""
         base_timestamp = "2025-09-11T14:00:00Z"
         base_method = "GET"
-        base_path = "/v1/account"
+        base_path = "/v1/order"
         
         base_signature = self.client._generate_signature(
             base_timestamp, base_method, base_path
@@ -110,7 +110,7 @@ class TestCatFeeSigning:
         """Тест ручного расчета подписи."""
         timestamp = "2025-09-11T14:00:00Z"
         method = "GET"
-        request_path = "/v1/account"
+        request_path = "/v1/order"
         
         # Ручной расчет
         message = timestamp + method.upper() + request_path
@@ -130,7 +130,7 @@ class TestCatFeeSigning:
     def test_headers_generation(self):
         """Тест генерации заголовков."""
         method = "GET"
-        request_path = "/v1/account"
+        request_path = "/v1/order"
         
         headers = self.client._get_headers(method, request_path)
         

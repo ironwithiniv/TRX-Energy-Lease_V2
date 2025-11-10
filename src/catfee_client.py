@@ -140,15 +140,6 @@ class CatFeeClient:
         except ValueError as e:
             raise CatFeeAPIError(f"Invalid JSON response: {str(e)}")
     
-    def get_account(self) -> Dict[str, Any]:
-        """
-        Retrieve CatFee account information.
-        
-        Returns:
-            Account payload
-        """
-        return self._make_request('GET', '/v1/account')
-    
     def create_order(self, receiver: str, quantity: int = 65000, 
                     duration: str = "1h", client_order_id: Optional[str] = None, 
                     activate: bool = True) -> Dict[str, Any]:

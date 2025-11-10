@@ -21,7 +21,6 @@ Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {set
 /address - Deposit address for TRX  
 /price - Price and conditions  
 /howto - Step-by-step guide  
-/account - Account information  
 /buy - Create a custom order
 
 ⚡ Start now and save on network fees!"""
@@ -42,7 +41,7 @@ def get_address_message() -> str:
 ⚡ **Energy amount:** {settings.energy_amount:,} Energy  
 🕐 **Rental duration:** {settings.duration}
 
-💡 After the deposit, use /account to check your order status."""
+💡 After the deposit, use /order to check the status of your rental."""
 
 
 def get_price_message() -> str:
@@ -91,7 +90,7 @@ def get_howto_message() -> str:
 ❓ **Having issues?**  
 • Double-check the address  
 • Make sure you sent {settings.price_trx} TRX  
-• Use /account to check the order status
+• Use /order to check the status
 
 💡 **Tip:** Save your transaction hash so you can track it later."""
 
@@ -144,24 +143,6 @@ def get_order_status_message(order_data: dict) -> str:
 • If FAILED — contact support"""
 
 
-def get_account_info_message(account_data: dict) -> str:
-    """Message showing account information."""
-    data = account_data.get('data', {})
-    balance = data.get('balance', 0)
-    energy_limit = data.get('energy_limit', 0)
-    used_energy = data.get('used_energy', 0)
-    
-    return f"""👤 **Account information**
-
-💰 **Balance:** {balance} TRX  
-⚡ **Energy limit:** {energy_limit:,} Energy  
-📊 **Used:** {used_energy:,} Energy  
-📈 **Available:** {energy_limit - used_energy:,} Energy
-
-💡 **Status:** Active  
-🔄 **Last update:** Just now."""
-
-
 def get_error_message(error: str) -> str:
     """Message for generic errors."""
     return f"""❌ **An error occurred**
@@ -204,7 +185,6 @@ def get_help_message() -> str:
 **Additional commands:**  
 /buy <address> - Create an energy rental order  
 /order <ID> - Check order status  
-/account - View account information  
 
 **Examples:**  
 • `/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`  

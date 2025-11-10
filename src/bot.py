@@ -12,7 +12,6 @@ from .catfee_client import CatFeeAPIError, catfee_client
 from .config import settings
 from .keyboards import main_keyboard
 from .texts import (
-    get_account_info_message,
     get_address_message,
     get_buy_success_message,
     get_error_message,
@@ -187,31 +186,6 @@ async def order_command(message: Message) -> None:
     except Exception as e:
         logger.error(f"Error in order command: {e}")
         await message.answer(get_error_message("Error while fetching the order status"))
-
-
-@router.message(Command("account"))
-async def account_command(message: Message) -> None:
-    """Handle /account command."""
-    try:
-        # Retrieve account information
-        try:
-            account_data = catfee_client.get_account()
-            
-            await message.answer(
-                get_account_info_message(account_data),
-                parse_mode='Markdown'
-            )
-            
-        except CatFeeAPIError as e:
-            logger.error(f"CatFee API error in account command: {e}")
-            await message.answer(
-                get_error_message(f"CatFee API error: {e}"),
-                parse_mode='Markdown'
-            )
-            
-    except Exception as e:
-        logger.error(f"Error in account command: {e}")
-        await message.answer(get_error_message("Error while retrieving account information"))
 
 
 @router.message(F.text == "⚡ Quick Rental")
