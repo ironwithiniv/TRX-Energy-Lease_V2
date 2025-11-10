@@ -62,7 +62,7 @@ def get_price_message() -> str:
 🕐 **Duration:** {settings.duration}
 
 📊 **What you get:**  
-• Enough energy for a 1 USDT transfer if the receiver already holds USDT  
+• Enough energy for a single USDT transfer if the receiver already holds USDT  
 • If the receiver has no USDT, plan for ~130K energy (send {settings.price_trx * 2} TRX)  
 • Automatic delegation  
 • Save up to 80% on TRX network fees
