@@ -12,14 +12,14 @@ def get_start_message() -> str:
 Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {settings.duration} automatically!
 
 💡 **How it works:**
-• Send TRX to our payment address (clickable) `{settings.tron_payment_address}`
+• Send TRX to our payment address (tap to copy) `{settings.tron_payment_address}`
 • We purchase energy from stakers  
 • Energy is delegated to you (payer address)
 • Done! Your TRON transactions cost ~80% less
 
 {_get_quick_tips_text()}
 
-⚡ Start now and save up to 90% on network fees!"""
+⚡ Start now and save up to 80% on network fees!"""
 
 
 def get_tips_message() -> str:
@@ -67,7 +67,7 @@ def get_price_message() -> str:
 • Enough energy for a 1 USDT transfer if the receiver already holds USDT  
 • If the receiver has no USDT, plan for ~130K energy (send {settings.price_trx * 2} TRX)  
 • Automatic delegation  
-• Save up to 90% on TRX network fees
+• Save up to 80% on TRX network fees
 
 🎯 **Minimum amount:** {settings.price_trx} TRX  
 ⚡ **Maximum energy:** {settings.energy_amount * 100:,} Energy
@@ -97,7 +97,7 @@ def get_howto_message() -> str:
 **Step 4: Use it**  
 • Energy appears in your wallet immediately  
 • Use it to pay TRX network fees  
-• Save up to 90% on transaction costs
+• Save up to 80% on transaction costs
 
 ❓ **Having issues?**  
 • Double-check the address  
