@@ -4,23 +4,24 @@ Telegram bot that subleases TRX energy through the CatFee API. Users can instant
 
 ## 🚀 Features
 
-- **Quick energy rental** – send TRX and receive energy automatically.
-- **CatFee integration** – signed requests against the official CatFee REST API.
-- **Smart validation** – TRON addresses validated before order creation.
-- **Order tracking** – fetch CatFee order status from the bot.
-- **Account insights** – view CatFee balance, limit, and usage.
-- **Reply keyboard UX** – custom keyboard shortcuts for core actions.
+- **Fast onboarding** – guides users through renting TRX energy step-by-step.
+- **CatFee-backed deposits** – users send TRX once, energy is delegated automatically to the payer address.
+- **Live pricing copy** – shows cost, energy amount, duration, and scaling guidance.
+- **Reply keyboard UX** – Quick Rental, Price, Tips, and About buttons for 1-tap access.
+- **Reusable helpers** – address formatting and CatFee client ready for future automation.
 
 ## 🎛️ Reply Keyboard Layout
 
 ```
 ⚡ Quick Rental
 💰 Price
+💡 Tips
 💬 About
 ```
 
 - **⚡ Quick Rental** → `/address`
 - **💰 Price** → `/price`
+- **💡 Tips** → quick command shortcuts
 - **💬 About** → `/howto`
 
 The keyboard appears on `/start` and `/help`, and you can still type commands manually.

@@ -17,14 +17,24 @@ Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {set
 • Energy is delegated to you (payer address)
 • Done! Your TRON transactions cost ~80% less
 
-📋 **Quick Tips:**  
-• Don't send from the exchanges, energy will be delegated to the address, from which the TRX was sent
-• If transaction initially cost 14 TRX, the you will need ~{settings.energy_amount:,} i.e. send {settings.price_trx} TRX
-• If transaction initially cost 28 TRX, the you will need ~{settings.energy_amount * 2:,} i.e. send {settings.price_trx * 2} TRX
-• You can rent up to {settings.energy_amount * 100:,} energy at a time
-• The payment amount must be a multiple of {settings.price_trx}
+{_get_quick_tips_text()}
 
 ⚡ Start now and save up to 90% on network fees!"""
+
+
+def get_tips_message() -> str:
+    """Helpful tips and shortcuts."""
+    return _get_quick_tips_text()
+
+
+def _get_quick_tips_text() -> str:
+    """Detailed quick tips used in start message."""
+    return f"""📋 **Quick tips:**  
+• Don't send from exchanges; energy is delegated to the address that sends TRX  
+• If a transaction initially costs 14 TRX, you'll need ~{settings.energy_amount:,} Energy (send {settings.price_trx} TRX)  
+• If a transaction initially costs 28 TRX, you'll need ~{settings.energy_amount * 2:,} Energy (send {settings.price_trx * 2} TRX)  
+• You can rent up to {settings.energy_amount * 100:,} Energy at a time  
+• The payment amount must be a multiple of {settings.price_trx}"""
 
 
 def get_address_message() -> str:
@@ -34,11 +44,11 @@ def get_address_message() -> str:
 `{settings.tron_payment_address}`
 
 📝 **Instructions:**
-1. Touch address above to copy  
+1. Tap and hold the address above to copy  
 2. Send at least {settings.price_trx} TRX to this address  
 3. Energy will be delegated automatically
 
-⏱️ **Processing time:** ~10-15 seconds 
+⏱️ **Processing time:** ~10–15 seconds  
 ⚡ **Energy amount:** {settings.energy_amount:,} Energy  
 🕐 **Rental duration:** {settings.duration}
 
@@ -54,7 +64,8 @@ def get_price_message() -> str:
 🕐 **Duration:** {settings.duration}
 
 📊 **What you get:**  
-• Enough energy for 1 USDT transactions, in case receiver already hold USDT. If not, 130K energy will be required i.e. {settings.price_trx * 2} TRX
+• Enough energy for a 1 USDT transfer if the receiver already holds USDT  
+• If the receiver has no USDT, plan for ~130K energy (send {settings.price_trx * 2} TRX)  
 • Automatic delegation  
 • Save up to 90% on TRX network fees
 
@@ -69,7 +80,7 @@ def get_howto_message() -> str:
     return f"""📖 **Step-by-step guide**
 
 **Step 1: Get the address**  
-• Use the ⚡ **Quick Rental** commbuttonand  
+• Use the ⚡ **Quick Rental** button  
 • Copy the TRON address
 
 **Step 2: Send TRX**  
@@ -79,7 +90,7 @@ def get_howto_message() -> str:
 
 **Step 3: Receive energy**  
 • Energy is delegated automatically  
-• Processing time: ~10-15 seconds  
+• Processing time: ~10–15 seconds  
 • Amount: {settings.energy_amount:,} Energy  
 • Duration: {settings.duration}
 
@@ -91,8 +102,8 @@ def get_howto_message() -> str:
 ❓ **Having issues?**  
 • Double-check the address  
 • Make sure you sent {settings.price_trx} TRX  
-• Save your transaction hash to track it later
-• Contact me
+• Save your transaction hash to track it later  
+• Contact support if needed
 
 💡 **Tip:** Save your transaction hash so you can track it later."""
 

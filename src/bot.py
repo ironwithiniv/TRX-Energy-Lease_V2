@@ -17,6 +17,7 @@ from .texts import (
     get_howto_message,
     get_price_message,
     get_start_message,
+    get_tips_message,
 )
 
 # Configure logging
@@ -107,6 +108,19 @@ async def quick_rental_handler(message: Message) -> None:
 async def price_handler(message: Message) -> None:
     """Show pricing information when the user taps Price."""
     await price_command(message)
+
+
+@router.message(F.text == "💡 Tips")
+async def tips_handler(message: Message) -> None:
+    """Show quick tips when the user taps Tips."""
+    try:
+        await message.answer(
+            get_tips_message(),
+            parse_mode='Markdown',
+        )
+    except Exception as e:
+        logger.error(f"Error in tips handler: {e}")
+        await message.answer(get_error_message("Error while showing tips"))
 
 
 @router.message(F.text == "💬 About")

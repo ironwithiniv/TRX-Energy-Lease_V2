@@ -6,6 +6,7 @@ main_keyboard = ReplyKeyboardMarkup(
     keyboard=[
         [KeyboardButton(text="⚡ Quick Rental")],
         [KeyboardButton(text="💰 Price")],
+        [KeyboardButton(text="💡 Tips")],
         [KeyboardButton(text="💬 About")],
     ],
     resize_keyboard=True,
