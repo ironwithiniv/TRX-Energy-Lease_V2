@@ -17,8 +17,6 @@ Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {set
 • Energy is delegated to you (payer address)
 • Done! Your TRON transactions cost ~80% less
 
-{_get_quick_tips_text()}
-
 ⚡ Start now and save up to 80% on network fees!"""
 
 
