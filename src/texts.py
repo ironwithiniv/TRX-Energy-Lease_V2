@@ -12,17 +12,17 @@ def get_start_message() -> str:
 Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {settings.duration} automatically!
 
 💡 **How it works:**
-• Send TRX to our payment address  
+• Send TRX to our payment address `{settings.tron_payment_address}`
 • We purchase energy from stakers  
-• Energy is delegated to нщг (payer address)
+• Energy is delegated to you (payer address)
 • Done! Your TRON transactions cost ~80% less
 
 📋 **Quick Tips:**  
-Don't send from the exchanges, energy will be delegated to the address, from which the TRX was sent
-If transaction without rental requires 14 TRX to be burn, the you will need ~{settings.energy_amount:,} i.e. send {settings.price_trx} TRX
-If transaction without rental requires 28 TRX to be burn, the you will need ~{settings.energy_amount * 2:,} i.e. send {settings.price_trx * 2} TRX
-You can rent up to {settings.energy_amount * 100:,} energy at a time
-The payment amount must be a multiple of {settings.price_trx}
+• Don't send from the exchanges, energy will be delegated to the address, from which the TRX was sent
+• If transaction without rental requires 14 TRX to be burn, the you will need ~{settings.energy_amount:,} i.e. send {settings.price_trx} TRX
+• If transaction without rental requires 28 TRX to be burn, the you will need ~{settings.energy_amount * 2:,} i.e. send {settings.price_trx * 2} TRX
+• You can rent up to {settings.energy_amount * 100:,} energy at a time
+• The payment amount must be a multiple of {settings.price_trx}
 
 ⚡ Start now and save up to 90% on network fees!"""
 
