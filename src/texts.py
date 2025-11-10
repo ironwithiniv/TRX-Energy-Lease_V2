@@ -42,7 +42,7 @@ def get_address_message() -> str:
 `{settings.tron_payment_address}`
 
 📝 **Instructions:**
-1. Tap and hold the address above to copy  
+1. Tap (or hold) the address above to copy  
 2. Send at least {settings.price_trx} TRX to this address  
 3. Energy will be delegated automatically
 
