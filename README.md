@@ -14,13 +14,12 @@ Telegram bot that subleases TRX energy through the CatFee API. Users can instant
 ## 🎛️ Reply Keyboard Layout
 
 ```
-⚡ Quick Rental      📝 Custom Rental
-
-💰 Price             💬 About
+⚡ Quick Rental
+💰 Price
+💬 About
 ```
 
 - **⚡ Quick Rental** → `/address`
-- **📝 Custom Rental** → `/buy`
 - **💰 Price** → `/price`
 - **💬 About** → `/howto`
 
@@ -35,8 +34,6 @@ The keyboard appears on `/start` and `/help`, and you can still type commands ma
 - `/howto` – step-by-step instructions
 
 ### Additional commands
-- `/buy <TRON_ADDRESS>` – create a custom rental order
-- `/order <ORDER_ID>` – check an existing order status
 - `/help` – list commands and show keyboard again
 
 ## 🛠️ Quick Start
@@ -183,7 +180,6 @@ Logs are written to stdout at `INFO` level. Use Docker logs or your process mana
 ## 📊 Monitoring
 
 - Watch runtime logs for errors.
-- Use `/order <id>` within Telegram to monitor order progress.
 
 ## 🤝 Contributing
 

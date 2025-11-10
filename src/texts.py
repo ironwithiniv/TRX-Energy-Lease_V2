@@ -20,8 +20,7 @@ Send {settings.price_trx} TRX → get {settings.energy_amount:,} Energy for {set
 📋 **Available commands:**  
 /address - Deposit address for TRX  
 /price - Price and conditions  
-/howto - Step-by-step guide  
-/buy - Create a custom order
+/howto - Step-by-step guide
 
 ⚡ Start now and save on network fees!"""
 
@@ -41,7 +40,7 @@ def get_address_message() -> str:
 ⚡ **Energy amount:** {settings.energy_amount:,} Energy  
 🕐 **Rental duration:** {settings.duration}
 
-💡 After the deposit, use /order to check the status of your rental."""
+💡 After the deposit, energy will be delegated automatically."""
 
 
 def get_price_message() -> str:
@@ -90,57 +89,9 @@ def get_howto_message() -> str:
 ❓ **Having issues?**  
 • Double-check the address  
 • Make sure you sent {settings.price_trx} TRX  
-• Use /order to check the status
+• Save your transaction hash to track it later
 
 💡 **Tip:** Save your transaction hash so you can track it later."""
-
-
-def get_buy_success_message(order_data: dict) -> str:
-    """Message for successful order creation."""
-    order_id = order_data.get('data', {}).get('order_id', 'N/A')
-    receiver = order_data.get('data', {}).get('receiver', 'N/A')
-    
-    return f"""✅ **Order created successfully!**
-
-🆔 **Order ID:** `{order_id}`  
-📍 **Receiver:** `{receiver}`  
-⚡ **Energy:** {settings.energy_amount:,} Energy  
-🕐 **Duration:** {settings.duration}
-
-📊 **Status:** Processing  
-⏱️ **Time:** 1–2 minutes
-
-💡 Use /order {order_id} to check the status."""
-
-
-def get_order_status_message(order_data: dict) -> str:
-    """Message displaying the current order status."""
-    data = order_data.get('data', {})
-    order_id = data.get('order_id', 'N/A')
-    status = data.get('status', 'Unknown')
-    receiver = data.get('receiver', 'N/A')
-    quantity = data.get('quantity', settings.energy_amount)
-    
-    status_emoji = {
-        'pending': '⏳',
-        'processing': '🔄',
-        'completed': '✅',
-        'failed': '❌',
-        'cancelled': '🚫'
-    }.get(status.lower(), '❓')
-    
-    return f"""📊 **Order status**
-
-🆔 **ID:** `{order_id}`  
-{status_emoji} **Status:** {status.upper()}  
-📍 **Receiver:** `{receiver}`  
-⚡ **Energy:** {quantity:,} Energy  
-🕐 **Duration:** {settings.duration}
-
-💡 **Next steps:**  
-• If COMPLETED — energy has been delegated  
-• If PROCESSING — please wait 1–2 minutes  
-• If FAILED — contact support"""
 
 
 def get_error_message(error: str) -> str:
@@ -181,13 +132,5 @@ def get_help_message() -> str:
 /address - Get deposit address for TRX  
 /price - View price and conditions  
 /howto - Detailed step-by-step guide  
-
-**Additional commands:**  
-/buy <address> - Create an energy rental order  
-/order <ID> - Check order status  
-
-**Examples:**  
-• `/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`  
-• `/order 12345`
 
 💡 **Need help?** Use /start to begin again."""

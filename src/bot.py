@@ -8,21 +8,16 @@ from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
-from .catfee_client import CatFeeAPIError, catfee_client
 from .config import settings
 from .keyboards import main_keyboard
 from .texts import (
     get_address_message,
-    get_buy_success_message,
     get_error_message,
     get_help_message,
     get_howto_message,
-    get_invalid_address_message,
-    get_order_status_message,
     get_price_message,
     get_start_message,
 )
-from .validators import is_valid_tron_address
 
 # Configure logging
 logging.basicConfig(
@@ -102,107 +97,10 @@ async def help_command(message: Message) -> None:
         await message.answer(get_error_message("Error while retrieving the help information"))
 
 
-@router.message(Command("buy"))
-async def buy_command(message: Message) -> None:
-    """Handle /buy <TRON_ADDRESS> command."""
-    try:
-        # Extract the TRON address from the command
-        command_parts = message.text.split()
-        if len(command_parts) < 2:
-            await message.answer(
-                "❌ **Invalid command format**\n\n"
-                "Use: `/buy <TRON_ADDRESS>`\n"
-                "Example: `/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`",
-                parse_mode='Markdown'
-            )
-            return
-        
-        tron_address = command_parts[1].strip()
-        
-        # Validate the TRON address
-        if not is_valid_tron_address(tron_address):
-            await message.answer(get_invalid_address_message(), parse_mode='Markdown')
-            return
-        
-        # Create the order
-        try:
-            order_data = catfee_client.create_order(
-                receiver=tron_address,
-                quantity=settings.energy_amount,
-                duration=settings.duration,
-                activate=True
-            )
-            
-            await message.answer(
-                get_buy_success_message(order_data),
-                parse_mode='Markdown'
-            )
-            
-        except CatFeeAPIError as e:
-            logger.error(f"CatFee API error in buy command: {e}")
-            await message.answer(
-                get_error_message(f"CatFee API error: {e}"),
-                parse_mode='Markdown'
-            )
-            
-    except Exception as e:
-        logger.error(f"Error in buy command: {e}")
-        await message.answer(get_error_message("Error while creating the order"))
-
-
-@router.message(Command("order"))
-async def order_command(message: Message) -> None:
-    """Handle /order <ORDER_ID> command."""
-    try:
-        # Extract the order ID from the command
-        command_parts = message.text.split()
-        if len(command_parts) < 2:
-            await message.answer(
-                "❌ **Invalid command format**\n\n"
-                "Use: `/order <ORDER_ID>`\n"
-                "Example: `/order 12345`",
-                parse_mode='Markdown'
-            )
-            return
-        
-        order_id = command_parts[1].strip()
-        
-        # Retrieve order information
-        try:
-            order_data = catfee_client.get_order(order_id)
-            
-            await message.answer(
-                get_order_status_message(order_data),
-                parse_mode='Markdown'
-            )
-            
-        except CatFeeAPIError as e:
-            logger.error(f"CatFee API error in order command: {e}")
-            await message.answer(
-                get_error_message(f"CatFee API error: {e}"),
-                parse_mode='Markdown'
-            )
-            
-    except Exception as e:
-        logger.error(f"Error in order command: {e}")
-        await message.answer(get_error_message("Error while fetching the order status"))
-
-
 @router.message(F.text == "⚡ Quick Rental")
 async def quick_rental_handler(message: Message) -> None:
     """Show the deposit address when the user taps Quick Rental."""
     await address_command(message)
-
-
-@router.message(F.text == "📝 Custom Rental")
-async def custom_rental_handler(message: Message) -> None:
-    """Prompt the user to enter the TRON address for a custom rental."""
-    await message.answer(
-        "✏️ Please enter the TRON address you want to rent energy for.\n"
-        "Example:\n"
-        "`/buy TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE`",
-        parse_mode='Markdown'
-    )
 
 
 @router.message(F.text == "💰 Price")
@@ -215,27 +113,6 @@ async def price_handler(message: Message) -> None:
 async def about_handler(message: Message) -> None:
     """Show the how-it-works guide when the user taps About."""
     await howto_command(message)
-
-
-@router.message(F.text)
-async def handle_text(message: Message) -> None:
-    """Handle free-form text messages."""
-    # If the message looks like a TRON address, suggest creating an order
-    text = message.text.strip()
-    if is_valid_tron_address(text):
-        await message.answer(
-            f"💡 **Detected a TRON address!**\n\n"
-            f"Address: `{text}`\n\n"
-            f"Would you like to create an energy rental order?\n"
-            f"Use the command: `/buy {text}`",
-            parse_mode='Markdown'
-        )
-    else:
-        await message.answer(
-            "❓ **I did not understand the command**\n\n"
-            "Use /start to begin or /help for assistance",
-            parse_mode='Markdown'
-        )
 
 
 async def main() -> None:
